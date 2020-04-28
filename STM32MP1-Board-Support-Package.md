@@ -30,15 +30,17 @@ This will be used to build target distribution and layer our custom application,
 
 Use the [starter package](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package#Downloading_the_image_and_flashing_it_on_the_board) to test basic system functionality.
 
-## Building from Distribution Package
+## Building a yocto image
 
-1. Follow the instructions on the link to initialize the Distribution Package.
+1. Use the [master branch](https://github.com/cu-ecen-5013/yocto-stm32mp1/tree/master) to layout the git submodules, and build scripts.
 
-2. Execute command ```DISTRO=openstlinux MACHINE=stm32mp1 source layers/meta-st/scripts/envsetup.sh``` to load the symbols that are essential for building.
+2. Execute ```build.sh``` to start a build.
 
-3. Execute command ```bitbake st-image-weston``` to build for default distribution setup in the Distribution Package.
+3. Connect the STM32MP157A-DK1 Board as mentioned [here](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package#Image_flashing)
 
-4. Use ```STM32_Programmer_CLI``` to flash the image into the development kit.
+4. Boot the board as specified [here](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package#Booting_the_board)
+
+5. Check the boot sequence and access to the board terminal - [Boot Sequence and Terminal Guide](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package#Booting_the_board)
 
 ## Adding a custom application
 
