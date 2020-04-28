@@ -26,6 +26,10 @@ Use this to verify applications.
 
 This will be used to build target distribution and layer our custom application, or custom distribution, or custom machine setup.
 
+## Starter Package
+
+Use the [starter package](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package#Downloading_the_image_and_flashing_it_on_the_board) to test basic system functionality.
+
 ## Building from Distribution Package
 
 1. Follow the instructions on the link to initialize the Distribution Package.
