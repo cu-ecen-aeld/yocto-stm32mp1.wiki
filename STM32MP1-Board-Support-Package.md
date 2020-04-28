@@ -5,7 +5,8 @@
 This board features interesting processor stack up. It has a dual core ARM Cortex-A7 and ARM Cortex-M4 in a single package. I choose this board for development, because it interests me how Linux would be built for such a complicated configuration.
 
 [STM32MP1 Microprocessor Architecture Information Page](https://wiki.st.com/stm32mpu/wiki/Category:STM32_MPU_microprocessor_devices)
-[!STM32MP1 Microprocessor Block Diagram](https://wiki.st.com/stm32mpu/nsfr_img_auth.php/7/7f/STM32MP157F_marketing_block_diagram.png)
+
+![STM32MP1 Microprocessor Block Diagram](https://wiki.st.com/stm32mpu/nsfr_img_auth.php/7/7f/STM32MP157F_marketing_block_diagram.png)
 
 ## Setting up host system for development
 
