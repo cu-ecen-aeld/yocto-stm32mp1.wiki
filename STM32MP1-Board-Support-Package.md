@@ -60,17 +60,19 @@ Use the [starter package](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_
 
 ## Customizing device tree and peripheral assignment
 
-This part is tricky to track down to the basics. ST has their own layers and recipes that take care of *default* device tree configuration. However, whatever we add from the STM32CubeMX generated files. Below is the screenshot for the file tree.
-
-![File tree for mx and conf directory](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/devicetree-add-i2c/screenshots/layer_file_structure.png)
+This part is tricky to track down to the basics. ST has their own layers and recipes that take care of *default* device tree configuration. However, whatever we add from the STM32CubeMX generated files.
 
 1. Set the device up in STM32CubeMX and generate device tree files - [How to assign peripherals](https://wiki.st.com/stm32mpu/wiki/How_to_assign_an_internal_peripheral_to_a_runtime_context)
 
 ![Image of Peripheral Assignment](https://wiki.st.com/stm32mpu/nsfr_img_auth.php/thumb/5/5b/CubeMX-assign-peripheral.png/800px-CubeMX-assign-peripheral.png)
 
-2. Add the device tree files into the distribution - [link](https://wiki.st.com/stm32mpu/wiki/How_to_compile_the_device_tree_with_the_Distribution_Package) [alternate](https://wiki.st.com/stm32mpu/wiki/How_to_create_your_own_machine)
+2. Add the device tree files into the distribution. Please refer to the repository to understand how to create files in your layer.
+
+![File tree for mx and conf directory](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/devicetree-add-i2c/screenshots/layer_file_structure.png)
 
 3. Verify the device tree settings - [link](https://wiki.st.com/stm32mpu/wiki/How_to_check_that_a_device_tree_resource_is_correctly_set)
+
+Note: Assigning different peripherals to different processor will result in some changes in device tree files. If you are curious about the changes, look at these [pull request](https://github.com/cu-ecen-5013/yocto-stm32mp1/pull/1)
 
 ## Adding ARM Cortex M4 Applications
 
