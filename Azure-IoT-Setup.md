@@ -42,7 +42,7 @@ This article explains how to set up Azure IoT - both on the device side and the 
 In order to send any data from your device to the cloud, you need to have Azure IoT Edge runtime installed.
 
 ### Install on Ubuntu (optional, for testing)
-For initial testing, you may want to first try sending messages from your development machine to get a feel for Azure and to verify that your IoT Hub is set up correctly. Microsoft has a great [help document](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-linux) which explains how to install this on Linux, but I will share the relevant portions here. They also have a [similar document](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-windows) for Windows, but I did not test this at all. Here, I will assume the development machine is Ubuntu 18.04.
+For initial testing, you may want to first try sending messages from your development machine to get a feel for Azure and to verify that your IoT Hub is set up correctly. Microsoft has a great [help document](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-linux) which explains how to install this on Linux, but I will also share the relevant portions here. They also have a [similar document](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-windows) for Windows, but I did not test this at all. Here, I will assume the development machine is Ubuntu 18.04.
 
 Run the following commands to install Azure IoT Edge on Ubuntu:
 ```
