@@ -35,8 +35,29 @@ This article explains how to set up Azure IoT - both on the device side and the 
 17. The cloud setup is complete!
 
 ## Set up Azure IoT Edge Runtime on the device
+In order to send any data from your device to the cloud, you need to have Azure IoT Edge runtime installed.
 
-### Install on Ubuntu
+### Install on Ubuntu (optional, for testing)
+For initial testing, you may want to first try sending messages from your development machine to get a feel for Azure and to verify that your IoT Hub is set up correctly. Microsoft has a great [help document](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-linux) which explains how to install this on Linux, but I will share the relevant portions here. They also have a [similar document](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-windows) for Windows, but I did not test this at all. Here, I will assume the development machine is Ubuntu 18.04.
+
+Run the following commands to install Azure IoT Edge on Ubuntu:
+```
+curl https://packages.microsoft.com/config/ubuntu/18.04/multiarch/prod.list > ./microsoft-prod.list
+sudo cp ./microsoft-prod.list /etc/apt/sources.list.d/
+curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+sudo cp ./microsoft.gpg /etc/apt/trusted.gpg.d/
+sudo apt-get update
+sudo apt-get install moby-engine
+sudo apt-get install moby-cli
+sudo apt-get update
+sudo apt-get install iotedge
+```
+
+To check if IoT Edge runtime installed correctly, you can use some or all of the following commands:
+1. `systemctl status iotedge` - This should give you the status of the IoT Edge Daemon. It should be running.
+2. `sudo iotedge check` - This runs some automated checks. You will likely get some errors, but as long as it starts running, that is enough validation for now.
+3. `journalctl -u iotedge --no-pager --no-full` will show you the daemon logs
+4. `sudo iotedge list` will list the running modules. You should see at least one module (called edgeAgent)
 
 ### Install on target device
 
