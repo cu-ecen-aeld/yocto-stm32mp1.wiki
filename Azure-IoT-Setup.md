@@ -111,6 +111,8 @@ As an alternative to placing this line in your `local.conf` file, you could also
 #### Solution
 Assuming the fixes mentioned above work and you set up `PACKAGECONFIG` to build the extra features you need, the rest should (hopefully) go pretty smoothly. You just have to add the [meta-iot-cloud](https://github.com/intel-iot-devkit/meta-iot-cloud) in your build repository, then run `bitbake-layers add-layer meta-iot-cloud`.
 
+Note, however, that **some of the older branches of meta-iot-cloud use an outdated version of the SDK.** Using the thud branch, for example, the SDK version it builds is from 2018, which doesn't even include building the edge modules! So if you are trying to use an older version of Yocto and still get this SDK built correctly, look at [these layers](https://github.com/cu-ecen-5013/yocto-stm32mp1/tree/azure-iot/layers/meta-st/meta-aesd/recipes-azure) I have added. Essentially, I just copied the recipes from master of meta-iot-cloud and made sure they built with the thud branch.
+
 #### Debugging build issues
 If, despite the process and fixes mentioned here, you run into issues building the SDK or have errors regarding missing libraries, here are some things that helped me figure out what was going on.
 1. **Dig into the** `CMakeLists.txt` **file** in the root directory of [azure-iot-sdk-c](https://github.com/Azure/azure-iot-sdk-c). To start debugging missing libraries or other errors, it will really help to have a solid understanding of the build process they use. Learn what, how, and when particular components/features/dependencies of the SDK are built. You may find, for example, that you need to set a particular flag during the build in order to build a certain library.
@@ -148,5 +150,7 @@ The example should send data to the cloud every few seconds! To receive the mess
 
 ### Custom application
 To build your own custom application, I would recommend following the example above as a model for how to send data to the cloud. You could reuse a lot of code from this example to create your own application that sends messages to the cloud. To build your application, the easiest way is by using cmake. You can refer to [this example](https://github.com/cu-ecen-5013/yocto-stm32mp1/tree/azure-iot/azure-sample-application) for a simple application that sends a message to the cloud and is built using cmake.
+
+To build this application in Yocto, it is very important that you get `DEPENDS` and `RDEPENDS` set correctly (you can also learn more about what these do here: [DEPENDS](https://www.yoctoproject.org/docs/2.4.2/ref-manual/ref-manual.html#var-DEPENDS), [RDEPENDS](https://www.yoctoproject.org/docs/2.4.2/ref-manual/ref-manual.html#var-RDEPENDS)). The application will have a build-time dependency on `azure-iot-sdk-c`, and it will have a run-time dependency on `iotedge-cli` and `iotedge-daemon`. Other than this, the recipe is very simple and straightforward! Refer to [this recipe](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/layers/meta-st/meta-aesd/recipes-azure-app/azure-app/azure-app_git.bb) as an example. Note that this recipe uses cmake to build the application.
 
 ### Receiving messages in the cloud
