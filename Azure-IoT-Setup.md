@@ -87,12 +87,14 @@ sudo apt-get install -y azure-iot-sdk-c-dev
 And that's it! You should be ready to run Azure's example programs or start creating your own!
 
 ### Build Azure IoT SDK in Yocto
-Building the Azure IoT SDK in Yocto proved to be the most difficult step in setting up Azure. This section is complicated, so please read it carefully.
+Building the Azure IoT SDK in Yocto proved to be the most difficult step in setting up Azure. This section is complicated and has a lot of details, so please read it carefully.
 
+#### Background and problems I faced
 Start by looking at [meta-iot-cloud](https://github.com/intel-iot-devkit/meta-iot-cloud). This layer provides recipes for building the [Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c), along with other libraries that this SDK depends on (such as [azure-c-shared-utility](https://github.com/Azure/azure-c-shared-utility), [azure-macro-utils-c](https://github.com/Azure/azure-macro-utils-c), [azure-uhttp-c](https://github.com/Azure/azure-uhttp-c), [azure-uamqp-c](https://github.com/Azure/azure-uamqp-c), [azure-umqtt-c](https://github.com/Azure/azure-umqtt-c), and others).
 
 I had quite a bit of trouble getting these recipes to build all of the libraries required by my custom application - see [this issue](https://github.com/intel-iot-devkit/meta-iot-cloud/issues/70) on GitHub for the problems I had. Eventually I resolved the issues, and even opened two pull requests ([#71](https://github.com/intel-iot-devkit/meta-iot-cloud/pull/71) and [#72](https://github.com/intel-iot-devkit/meta-iot-cloud/pull/72)) with fixes for these issues. Unfortunately, my pull requests did not get merged, but the maintainer of meta-iot-cloud followed up with two very similar commits ([here](https://github.com/intel-iot-devkit/meta-iot-cloud/commit/03341a8f856c57167d820ebd935c084fac97540a) and [here](https://github.com/intel-iot-devkit/meta-iot-cloud/commit/50f3c578a398ef0473f328a56f121d8c31356abc)) on the master branch that provide the same fixes. With these changes in place, you (hopefully) shouldn't have many issues getting the SDK to build the libraries you need for your application.
 
+#### Enabling features with `PACKAGECONFIG`
 To build some of the extra libraries your application may need, you will probably need to use some of the `PACKAGECONFIG` options available for the `azure-iot-sdk-c` recipe. You can learn about `PACKAGECONFIG` [here](https://www.yoctoproject.org/docs/2.4.2/ref-manual/ref-manual.html#var-PACKAGECONFIG), but basically it allows you to enable or disable particular features of a recipe. **This was one of the key elements of the pull requests I mentioned above - in order to interface with the IoT Edge runtime on the device, we need to the SDK to build with the** `use_edge_modules` **flag set, meaning we need to enable the** `edge` **feature in the** `PACKAGECONFIG` **of this recipe.**
 
 Thankfully, this is easy to do. In your `local.conf` file, you can append to the `PACKAGECONFIG` of a particular recipe. You will need to add at least `edge` to the `azure-iot-sdk-c` recipe, but you will likely need a few more features as well, depending on your application. As an example, I put the following line in my `local.conf` file to enable the `ampq`, `mqtt`, `http`, and `edge` features while building the `azure-iot-sdk-c` recipe.
@@ -104,7 +106,10 @@ If you have a build script, you could even automate this step by adding a line i
 echo "PACKAGECONFIG_pn-azure-iot-sdk-c_append = \"amqp mqtt http edge\"" >> ./conf/local.conf
 ```
 
-As an alternative to placing this line in your `local.conf` file, you could also modify your layer directly by putting this line into the `layer.conf` layer or in a `.bbappend` file, but I thought it was cleaner to leave the layer as is and only modify the `conf/local.conf` file.
+As an alternative to placing this line in your `local.conf` file, you could also modify your layer directly by putting this line into the `layer.conf` or in a `.bbappend` file, but I thought it was cleaner to leave the layer as is and only modify the `conf/local.conf` file.
+
+#### Solution
+Assuming the fixes mentioned above work and you set up `PACKAGECONFIG` to build the extra features you need, the rest should (hopefully) go pretty smoothly. You just have to add the [meta-iot-cloud](https://github.com/intel-iot-devkit/meta-iot-cloud) in your build repository, then run `bitbake-layers add-layer meta-iot-cloud`.
 
 ## Send data from the device to the cloud
 
