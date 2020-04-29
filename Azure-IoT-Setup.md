@@ -1,6 +1,10 @@
 # How to set up Azure IoT
 ## Overview
-This article explains how to set up Azure IoT - both on the device side and the cloud side.
+This article explains how to set up Azure IoT - both on the device side and the cloud side. The following topics will be discussed:
+1. [Set up Azure IoT Hub](#Set-up-Azure-IoT-Hub)
+2. [Set up Azure IoT Edge Runtime on the device](#Set-up-Azure-IoT-Edge-Runtime-on-the-device)
+3. [Build Azure IoT SDK](#Build-Azure-IoT-SDK)
+4. [Send data from the device to the cloud](#Send-data-from-the-device-to-the-cloud)
 
 ## Set up Azure IoT Hub
 ### Account setup
@@ -65,6 +69,8 @@ To check if IoT Edge runtime installed correctly, you can use some or all of the
 2. `sudo iotedge check` - This runs some automated checks. You will likely get some errors, but as long as it starts running, that is enough validation for now.
 3. `journalctl -u iotedge --no-pager --no-full` will show you the daemon logs
 4. `sudo iotedge list` will list the running modules. You should see at least one module (called edgeAgent)
+
+## Build Azure IoT SDK
 
 ## Send data from the device to the cloud
 
