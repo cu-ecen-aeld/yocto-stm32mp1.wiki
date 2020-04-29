@@ -159,7 +159,7 @@ To receive messages in the cloud, follow these instructions:
 2. If you have not done so already, follow the instructions in the [Terminal setup](#Terminal-setup) section to get your terminal set up correctly.
 3. Run the following command to start monitoring events, where `<my-hub-name>` is the name of the IoT Hub you created earlier
 ```
-az iot hub monitor-events --hub-name <my-hub-name>--output table
+az iot hub monitor-events --hub-name <my-hub-name> --output table
 ```
 4. If it's not running already, run a sample application or your own application that sends messages to the cloud. The messages will show up in your terminal like this:
 ![portal monitor](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/azure_portal_monitor.jpg?raw=true)
