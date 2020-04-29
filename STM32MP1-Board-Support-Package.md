@@ -44,7 +44,7 @@ Use the [starter package](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_
 
 ## Adding a custom application
 
-1. Add a custom layer - [link](https://wiki.st.com/stm32mpu/wiki/How_to_create_a_new_open_embedded_layer)
+1. A ```meta-aesd``` layer was added, add recipe to this layer.
 
 2. Add the recipe through devtool
 
@@ -52,9 +52,9 @@ Use the [starter package](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_
 
     b. ```devtool finish <recipe-name> <layer-name>``` to add the recipe to your layer
 
-3. Add ```CORE_IMAGE_EXTRA_INSTALL += " <recipe-name>"``` to layers/meta-st/meta-openstlinux/recipes-st/images/st-image-weston.bb
+3. Add ```CORE_IMAGE_EXTRA_INSTALL += " <recipe-name>"``` to layers/meta-st/meta-aesd/recipes-st/images/st-image-aesd.bb
 
-4. Build the image ```st-image-weston```
+4. Build the image ```st-image-aesd```
 
 ## Customizing device tree and peripheral assignment
 
