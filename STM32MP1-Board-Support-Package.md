@@ -60,6 +60,10 @@ Use the [starter package](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_
 
 ## Customizing device tree and peripheral assignment
 
+This part is tricky to track down to the basics. ST has their own layers and recipes that take care of *default* device tree configuration. However, whatever we add from the STM32CubeMX generated files. Below is the screenshot for the file tree.
+
+![File tree for mx and conf directory](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/devicetree-add-i2c/screenshots/layer_file_structure.png)
+
 1. Set the device up in STM32CubeMX and generate device tree files - [How to assign peripherals](https://wiki.st.com/stm32mpu/wiki/How_to_assign_an_internal_peripheral_to_a_runtime_context)
 
 ![Image of Peripheral Assignment](https://wiki.st.com/stm32mpu/nsfr_img_auth.php/thumb/5/5b/CubeMX-assign-peripheral.png/800px-CubeMX-assign-peripheral.png)
