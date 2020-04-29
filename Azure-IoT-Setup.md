@@ -154,3 +154,14 @@ To build your own custom application, I would recommend following the example ab
 To build this application in Yocto, it is very important that you get `DEPENDS` and `RDEPENDS` set correctly (you can also learn more about what these do here: [DEPENDS](https://www.yoctoproject.org/docs/2.4.2/ref-manual/ref-manual.html#var-DEPENDS), [RDEPENDS](https://www.yoctoproject.org/docs/2.4.2/ref-manual/ref-manual.html#var-RDEPENDS)). The application will have a build-time dependency on `azure-iot-sdk-c`, and it will have a run-time dependency on `iotedge-cli` and `iotedge-daemon`. Other than this, the recipe is very simple and straightforward! Refer to [this recipe](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/layers/meta-st/meta-aesd/recipes-azure-app/azure-app/azure-app_git.bb) as an example. Note that this recipe uses cmake to build the application.
 
 ### Receiving messages in the cloud
+To receive messages in the cloud, follow these instructions:
+1. Go to your [azure portal](https://portal.azure.com), and click on the terminal icon to the right of the search bar.
+2. If you have not done so already, follow the instructions in the [Terminal setup](#Terminal-setup) section to get your terminal set up correctly.
+3. Run the following command to start monitoring events, where `<my-hub-name>` is the name of the IoT Hub you created earlier
+```
+az iot hub monitor-events --hub-name <my-hub-name>--output table
+```
+4. If it's not running already, run a sample application or your own application that sends messages to the cloud. The messages will show up in your terminal like this:
+![portal monitor](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/azure_portal_monitor.jpg?raw=true)
+
+This is the simplest way to view incoming events, but it requires you to have the terminal open to view the events. There are also a lot of other things you can do with incoming events, such as storing them to view later, but unfortunately I did not have enough time this semester to experiment with these other features. Take some time to explore your IoT Hub, as well as the other services Azure offers, such as Event Hubs, Event Grid Subscriptions, and more!
