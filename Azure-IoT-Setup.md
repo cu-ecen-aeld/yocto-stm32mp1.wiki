@@ -121,8 +121,32 @@ If, despite the process and fixes mentioned here, you run into issues building t
 This section describes how to build an application that sends data from your device to the cloud
 
 ### Sample application
-You may want to start with an existing example to get familiar with how to use the SDK. I used the [iothub_convenience_sample](https://github.com/Azure/azure-iot-sdk-c/tree/master/iothub_client/samples/iothub_convenience_sample), which is a great example to start out with because it just sends some made up temperature and humidity sensor readings to the cloud every few seconds.
+You may want to start by running an existing example (on your development machine) to get familiar with how to use the SDK. I used the [iothub_convenience_sample](https://github.com/Azure/azure-iot-sdk-c/tree/master/iothub_client/samples/iothub_convenience_sample), which is a great example to start out with because it just sends some made up temperature and humidity sensor readings to the cloud every few seconds. Follow these instructions to build and run this sample:
+1. Clone and initialize the repository (if you haven't already)
+```
+git clone https://github.com/Azure/azure-iot-sdk-c.git
+cd azure-iot-sdk-c
+git submodule update --init
+```
+2. Make sure pkg-config is installed
+```
+sudo apt-get install pkg-config
+```
+3. Run cmake
+```cd azure-iot-sdk-c
+mkdir cmake
+cd cmake
+cmake ..
+```
+4. Build and run the example
+```
+cd iothub_client/samples/iothub_convenience_sample/
+make
+./iothub_convenience_sample
+```
+The example should send data to the cloud every few seconds! To receive the messages in the cloud, see [Receiving messages in the cloud](#Receiving-messages-in-the-cloud).
 
 ### Custom application
+To build your own custom application, I would recommend following the example above as a model for how to send data to the cloud. You could reuse a lot of code from this example to create your own application that sends messages to the cloud. To build your application, the easiest way is by using cmake. You can refer to this example for a simple application that sends a message to the cloud and is built using cmake.
 
 ### Receiving messages in the cloud
