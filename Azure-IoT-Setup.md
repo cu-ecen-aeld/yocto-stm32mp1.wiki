@@ -52,14 +52,19 @@ sudo apt-get install moby-cli
 sudo apt-get update
 sudo apt-get install iotedge
 ```
+To verify the installation, see the [verify installation](#Verify-installation-of-IoT-Edge) section below.
 
+### Install on target device
+To install IoT Edge on your target device, there is a very convenient and easy to use Yocto layer called [meta-iotedge](https://github.com/Azure/meta-iotedge) available from azure on GitHub. At the time of this writing, this layer depends on a few other layers: [meta-rust](https://github.com/meta-rust/meta-rust), [meta-virtualization](http://git.yoctoproject.org/cgit/cgit.cgi/meta-virtualization), and [openembedded-core](https://github.com/openembedded/openembedded-core), but check the README on [meta-iotedge](https://github.com/Azure/meta-iotedge) for the most up-to-date dependencies and requirements. I did not have many issues installing these layers. After cloning the repositories into your build directory, a simple `bitbake-layers add-layer <layer-name>` for each layer worked just fine.
+
+To verify the installation, see the [verify installation](#Verify-installation-of-IoT-Edge) section below.
+
+### Verify installation of IoT Edge
 To check if IoT Edge runtime installed correctly, you can use some or all of the following commands:
 1. `systemctl status iotedge` - This should give you the status of the IoT Edge Daemon. It should be running.
 2. `sudo iotedge check` - This runs some automated checks. You will likely get some errors, but as long as it starts running, that is enough validation for now.
 3. `journalctl -u iotedge --no-pager --no-full` will show you the daemon logs
 4. `sudo iotedge list` will list the running modules. You should see at least one module (called edgeAgent)
-
-### Install on target device
 
 ## Send data from the device to the cloud
 
