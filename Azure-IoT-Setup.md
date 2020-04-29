@@ -118,7 +118,11 @@ If, despite the process and fixes mentioned here, you run into issues building t
 3. **Start with one issue at a time.** If you're missing a few libraries, for example, pick one and figure out how you can build it. Maybe it can be built as part of the SDK by enabling the right build flag, or maybe you need to build it yourself and create a new recipe (as I did for [building the azure-uhttp-c library](https://github.com/intel-iot-devkit/meta-iot-cloud/pull/71)). Once that library or issue is resolved, move on to the next one.
 
 ## Send data from the device to the cloud
+This section describes how to build an application that sends data from your device to the cloud
 
 ### Sample application
+You may want to start with an existing example to get familiar with how to use the SDK. I used the [iothub_convenience_sample](https://github.com/Azure/azure-iot-sdk-c/tree/master/iothub_client/samples/iothub_convenience_sample), which is a great example to start out with because it just sends some made up temperature and humidity sensor readings to the cloud every few seconds.
 
 ### Custom application
+
+### Receiving messages in the cloud
