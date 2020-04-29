@@ -147,6 +147,6 @@ make
 The example should send data to the cloud every few seconds! To receive the messages in the cloud, see [Receiving messages in the cloud](#Receiving-messages-in-the-cloud).
 
 ### Custom application
-To build your own custom application, I would recommend following the example above as a model for how to send data to the cloud. You could reuse a lot of code from this example to create your own application that sends messages to the cloud. To build your application, the easiest way is by using cmake. You can refer to this example for a simple application that sends a message to the cloud and is built using cmake.
+To build your own custom application, I would recommend following the example above as a model for how to send data to the cloud. You could reuse a lot of code from this example to create your own application that sends messages to the cloud. To build your application, the easiest way is by using cmake. You can refer to [this example](https://github.com/cu-ecen-5013/yocto-stm32mp1/tree/azure-iot/azure-sample-application) for a simple application that sends a message to the cloud and is built using cmake.
 
 ### Receiving messages in the cloud
