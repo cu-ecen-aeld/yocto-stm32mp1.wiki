@@ -44,7 +44,7 @@ In order to send any data from your device to the cloud, you need to have Azure 
 ### Install on Ubuntu (optional, for testing)
 For initial testing, you may want to first try sending messages from your development machine to get a feel for Azure and to verify that your IoT Hub is set up correctly. Microsoft has a great [help document](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-linux) which explains how to install this on Linux, but I will also share the relevant portions here. They also have a [similar document](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-windows) for Windows, but I did not test this at all. Here, I will assume the development machine is Ubuntu 18.04.
 
-Run the following commands to install Azure IoT Edge on Ubuntu:
+Run the following commands to install Azure IoT Edge on Ubuntu 18.04:
 ```
 curl https://packages.microsoft.com/config/ubuntu/18.04/multiarch/prod.list > ./microsoft-prod.list
 sudo cp ./microsoft-prod.list /etc/apt/sources.list.d/
@@ -59,18 +59,52 @@ sudo apt-get install iotedge
 To verify the installation, see the [verify installation](#Verify-installation-of-IoT-Edge) section below.
 
 ### Install on target device
-To install IoT Edge on your target device, there is a very convenient and easy to use Yocto layer called [meta-iotedge](https://github.com/Azure/meta-iotedge) available from azure on GitHub. At the time of this writing, this layer depends on a three other layers: [meta-rust](https://github.com/meta-rust/meta-rust), [meta-virtualization](http://git.yoctoproject.org/cgit/cgit.cgi/meta-virtualization), and [openembedded-core](https://github.com/openembedded/openembedded-core), but check the README on [meta-iotedge](https://github.com/Azure/meta-iotedge) for the most up-to-date dependencies and requirements. I did not have many issues installing these layers. After cloning the repositories into your build directory, a simple `bitbake-layers add-layer <layer-name>` for each layer worked just fine.
+To install IoT Edge on your target device, there is a very convenient and easy to use Yocto layer called [meta-iotedge](https://github.com/Azure/meta-iotedge) available from Microsoft on GitHub. At the time of this writing, this layer depends on a three other layers: [meta-rust](https://github.com/meta-rust/meta-rust), [meta-virtualization](http://git.yoctoproject.org/cgit/cgit.cgi/meta-virtualization), and [openembedded-core](https://github.com/openembedded/openembedded-core), but check the README on [meta-iotedge](https://github.com/Azure/meta-iotedge) for the most up-to-date dependencies and requirements. I did not have many issues installing these layers. After cloning the repositories into your build directory, a simple `bitbake-layers add-layer <layer-name>` for each layer worked just fine.
 
 To verify the installation, see the [verify installation](#Verify-installation-of-IoT-Edge) section below.
 
 ### Verify installation of IoT Edge
 To check if IoT Edge runtime installed correctly, you can use some or all of the following commands:
 1. `systemctl status iotedge` - This should give you the status of the IoT Edge Daemon. It should be running.
-2. `sudo iotedge check` - This runs some automated checks. You will likely get some errors, but as long as it starts running, that is enough validation for now.
+2. `sudo iotedge check` - This runs some automated checks. You will likely get some errors, but as long as it at least starts running, you can be confident that IoT Edge has been installed correctly.
 3. `journalctl -u iotedge --no-pager --no-full` will show you the daemon logs
 4. `sudo iotedge list` will list the running modules. You should see at least one module (called edgeAgent)
 
 ## Build Azure IoT SDK
+In order to create a custom Azure application, or even to try one of Azure's own examples, you need to build and install the [Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c) on your machine. This section provides instructions on how to do that for both Ubuntu (for development/testing purposes) as well as using Yocto.
+
+Alternatively, you could try using their [Python SDK](https://github.com/Azure/azure-iot-sdk-python), but I have no experience with this and this will not be covered here.
+
+### Build Azure IoT SDK on Ubuntu
+Installing the Azure IoT C SDK on Ubuntu is very easy, thanks to the `azure-iot-sdk-c-dev` package, provided by Microsoft, which can be installed using `apt-get`. See [this document](https://github.com/Azure/azure-iot-sdk-c/blob/master/doc/ubuntu_apt-get_sample_setup.md) for the most up-to-date details, but you can run the following commands to install the SDK on Ubuntu:
+```
+sudo apt-get install cmake build-essential
+sudo apt-get install -y software-properties-common
+sudo add-apt-repository ppa:aziotsdklinux/ppa-azureiot
+sudo apt-get update
+sudo apt-get install -y azure-iot-sdk-c-dev
+```
+And that's it! You should be ready to run Azure's example programs or start creating your own!
+
+### Build Azure IoT SDK in Yocto
+Building the Azure IoT SDK in Yocto proved to be the most difficult step in setting up Azure. This section is complicated, so please read it carefully.
+
+Start by looking at [meta-iot-cloud](https://github.com/intel-iot-devkit/meta-iot-cloud). This layer provides recipes for building the [Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c), along with other libraries that this SDK depends on (such as [azure-c-shared-utility](https://github.com/Azure/azure-c-shared-utility), [azure-macro-utils-c](https://github.com/Azure/azure-macro-utils-c), [azure-uhttp-c](https://github.com/Azure/azure-uhttp-c), [azure-uamqp-c](https://github.com/Azure/azure-uamqp-c), [azure-umqtt-c](https://github.com/Azure/azure-umqtt-c), and others).
+
+I had quite a bit of trouble getting these recipes to build all of the libraries required by my custom application - see [this issue](https://github.com/intel-iot-devkit/meta-iot-cloud/issues/70) on GitHub for the problems I had. Eventually I resolved the issues, and even opened two pull requests ([#71](https://github.com/intel-iot-devkit/meta-iot-cloud/pull/71) and [#72](https://github.com/intel-iot-devkit/meta-iot-cloud/pull/72)) with fixes for these issues. Unfortunately, my pull requests did not get merged, but the maintainer of meta-iot-cloud followed up with two very similar commits ([here](https://github.com/intel-iot-devkit/meta-iot-cloud/commit/03341a8f856c57167d820ebd935c084fac97540a) and [here](https://github.com/intel-iot-devkit/meta-iot-cloud/commit/50f3c578a398ef0473f328a56f121d8c31356abc)) on the master branch that provide the same fixes. With these changes in place, you (hopefully) shouldn't have many issues getting the SDK to build the libraries you need for your application.
+
+To build some of the extra libraries your application may need, you will probably need to use some of the `PACKAGECONFIG` options available for the `azure-iot-sdk-c` recipe. You can learn about `PACKAGECONFIG` [here](https://www.yoctoproject.org/docs/2.4.2/ref-manual/ref-manual.html#var-PACKAGECONFIG), but basically it allows you to enable or disable particular features of a recipe. **This was one of the key elements of the pull requests I mentioned above - in order to interface with the IoT Edge runtime on the device, we need to the SDK to build with the** `use_edge_modules` **flag set, meaning we need to enable the** `edge` **feature in the** `PACKAGECONFIG` **of this recipe.**
+
+Thankfully, this is easy to do. In your `local.conf` file, you can append to the `PACKAGECONFIG` of a particular recipe. You will need to add at least `edge` to the `azure-iot-sdk-c` recipe, but you will likely need a few more features as well, depending on your application. As an example, I put the following line in my `local.conf` file to enable the `ampq`, `mqtt`, `http`, and `edge` features while building the `azure-iot-sdk-c` recipe.
+```
+PACKAGECONFIG_pn-azure-iot-sdk-c_append = "amqp mqtt http edge"
+```
+If you have a build script, you could even automate this step by adding a line in your build script similar to this one:
+```
+echo "PACKAGECONFIG_pn-azure-iot-sdk-c_append = \"amqp mqtt http edge\"" >> ./conf/local.conf
+```
+
+As an alternative to placing this line in your `local.conf` file, you could also modify your layer directly by putting this line into the `layer.conf` layer or in a `.bbappend` file, but I thought it was cleaner to leave the layer as is and only modify the `conf/local.conf` file.
 
 ## Send data from the device to the cloud
 
