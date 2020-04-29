@@ -3,6 +3,36 @@
 This article explains how to set up Azure IoT - both on the device side and the cloud side.
 
 ## Set up Azure IoT Hub
+### Account setup
+1. Go to [portal.azure.com](https://portal.azure.com)
+2. It will direct you to a log in screen, so log in or sign up for an account if needed
+3. Once you are logged in, you will see a welcome screen like this:
+![welcome screen](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/welcome_screen.jpg?raw=true)
+4. Click Start under the free trial section, and follow the prompts as needed to give them your personal information
+### IoT Hub setup
+5. Once you finish entering the personal information, you will be taken to the "quickstart center." Search for "IoT Hub" and click on it.
+![search for iot hub](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/search_for_iot_hub.jpg)
+6. On the IoT Hub page, click the "Add" button
+![IoT Hub](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/iot_hub_landing.jpg?raw=true)
+7. Move through the prompts, giving your IoT Hub a name and setting some configurations. Starting out, you probably want to select "F1: Free tier" in the "Size and Scale" section (shown here).
+![size and scale](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/size_and_scale.jpg?raw=true)
+8. Finishing moving through the prompts, then click "Create." You will see a screen like this, saying that your deployment is underway.
+![deployment underway](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/deployment_underway.jpg?raw=true)
+9. Wait until the deployment is complete, which shouldn't take more than a couple of minutes. Click on "Go to resource"
+![deployment complete](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/deployment_complete.jpg?raw=true)
+10. You will be taken to the IoT Hub you just created!
+### IoT Edge setup
+11. On the left hand side of the IoT Hub page, scroll down and click on IoT Edge.
+12. Once on the IoT Edge screen, click on "Add an IoT Edge device"
+![IoT Edge](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/iot_edge_landing.jpg?raw=true)
+13. Choose a device id, then click save. You will then see more information about the device you created. In particular, note that you can view the primary and secondary "Connection Strings." We will use one of these later on
+![IoT Edge device](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/iot_edge_details.jpg?raw=true)
+### Terminal setup
+14. Click on the terminal icon on the top of the page (just to the right of the search bar). This should open up a terminal in the bottom part of the screen.
+15. You will see a message that you need to create storage in order to use this terminal. Click on this, but note that **there will be a monthly fee associated with this storage.** You will likely have promotional credit, and it probably doesn't cost very much anyway, but keep this in mind!
+![create storage](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/create_storage.jpg?raw=true)
+16. Run the following command in the terminal to set up the event monitoring service we will use later. `az extension add --name azure-iot`
+17. The cloud setup is complete!
 
 ## Set up Azure IoT Edge Runtime on the device
 
