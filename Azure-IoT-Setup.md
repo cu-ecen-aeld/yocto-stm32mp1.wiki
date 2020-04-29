@@ -111,6 +111,12 @@ As an alternative to placing this line in your `local.conf` file, you could also
 #### Solution
 Assuming the fixes mentioned above work and you set up `PACKAGECONFIG` to build the extra features you need, the rest should (hopefully) go pretty smoothly. You just have to add the [meta-iot-cloud](https://github.com/intel-iot-devkit/meta-iot-cloud) in your build repository, then run `bitbake-layers add-layer meta-iot-cloud`.
 
+#### Debugging build issues
+If, despite the process and fixes mentioned here, you run into issues building the SDK or have errors regarding missing libraries, here are some things that helped me figure out what was going on.
+1. **Dig into the** `CMakeLists.txt` **file** in the root directory of [azure-iot-sdk-c](https://github.com/Azure/azure-iot-sdk-c). To start debugging missing libraries or other errors, it will really help to have a solid understanding of the build process they use. Learn what, how, and when particular components/features/dependencies of the SDK are built. You may find, for example, that you need to set a particular flag during the build in order to build a certain library.
+2. **Ask questions** to people who have experience with this SDK. The maintainer of [meta-iot-cloud](https://github.com/intel-iot-devkit/meta-iot-cloud), for example, was very helpful and responsive - you could open a GitHub issue and ask for help or advice. You could also try opening an issue on [azure-iot-sdk-c](https://github.com/Azure/azure-iot-sdk-c), but I can't speak as to how helpful or responsive they will be. Dan, Atharva, and I have also gained a lot of experience with this SDK in working through all these issues this semester.
+3. **Start with one issue at a time.** If you're missing a few libraries, for example, pick one and figure out how you can build it. Maybe it can be built as part of the SDK by enabling the right build flag, or maybe you need to build it yourself and create a new recipe (as I did for [building the azure-uhttp-c library](https://github.com/intel-iot-devkit/meta-iot-cloud/pull/71)). Once that library or issue is resolved, move on to the next one.
+
 ## Send data from the device to the cloud
 
 ### Sample application
