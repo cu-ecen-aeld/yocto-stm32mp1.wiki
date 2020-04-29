@@ -60,7 +60,9 @@ Use the [starter package](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_
 
 ## Customizing device tree and peripheral assignment
 
-1. Set the device up in STM32CubeMX and generate device tree files - [link](https://wiki.st.com/stm32mpu/wiki/How_to_assign_an_internal_peripheral_to_a_runtime_context)
+1. Set the device up in STM32CubeMX and generate device tree files - [How to assign peripherals](https://wiki.st.com/stm32mpu/wiki/How_to_assign_an_internal_peripheral_to_a_runtime_context)
+
+![Image of Peripheral Assignment](https://wiki.st.com/stm32mpu/nsfr_img_auth.php/thumb/5/5b/CubeMX-assign-peripheral.png/800px-CubeMX-assign-peripheral.png)
 
 2. Add the device tree files into the distribution - [link](https://wiki.st.com/stm32mpu/wiki/How_to_compile_the_device_tree_with_the_Distribution_Package) [alternate](https://wiki.st.com/stm32mpu/wiki/How_to_create_your_own_machine)
 
