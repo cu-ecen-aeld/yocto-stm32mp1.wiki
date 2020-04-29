@@ -30,6 +30,8 @@ This will be used to build target distribution and layer our custom application,
 
 Use the [starter package](https://wiki.st.com/stm32mpu/wiki/STM32MP15_Discovery_kits_-_Starter_Package#Downloading_the_image_and_flashing_it_on_the_board) to test basic system functionality.
 
+[Let's Get Start Guide](https://wiki.st.com/stm32mpu/wiki/Getting_started/STM32MP1_boards/STM32MP157C-DK2)
+
 ## Building a yocto image
 
 1. Use the [master branch](https://github.com/cu-ecen-5013/yocto-stm32mp1/tree/master) to layout the git submodules, and build scripts.
