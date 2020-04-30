@@ -163,6 +163,9 @@ The example should send data to the cloud every few seconds! To receive the mess
 ### Custom application
 To build your own custom application, I would recommend following the example above as a model for how to send data to the cloud. You could reuse a lot of code from this example to create your own application that sends messages to the cloud. To build your application, the easiest way is by using cmake. You can refer to [this example](https://github.com/cu-ecen-5013/yocto-stm32mp1/tree/azure-iot/azure-sample-application) for a simple application that sends a message to the cloud and is built using cmake.
 
+For reference, the output of this application will look similar to this screenshot. Note that the status reported is `IOTHUB_CLIENT_CONFIRMATION_OK` - this is what you should look for to verify that the message(s) were sent successfully.
+![app output](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/screenshots/app_output.jpg?raw=true)
+
 To build this application in Yocto, it is very important that you get `DEPENDS` and `RDEPENDS` set correctly (you can also learn more about what these do here: [DEPENDS](https://www.yoctoproject.org/docs/2.4.2/ref-manual/ref-manual.html#var-DEPENDS), [RDEPENDS](https://www.yoctoproject.org/docs/2.4.2/ref-manual/ref-manual.html#var-RDEPENDS)). The application will have a build-time dependency on `azure-iot-sdk-c`, and it will have a run-time dependency on `iotedge-cli` and `iotedge-daemon`. Other than this, the recipe is very simple and straightforward! Refer to [this recipe](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/azure-iot/layers/meta-st/meta-aesd/recipes-azure-app/azure-app/azure-app_git.bb) as an example. Note that this recipe uses cmake to build the application.
 
 ### Receiving messages in the cloud
