@@ -1,10 +1,22 @@
 # How to set up Azure IoT
 ## Overview
 This article explains how to set up Azure IoT - both on the device side and the cloud side. The following topics will be discussed:
-1. [Set up Azure IoT Hub](#Set-up-Azure-IoT-Hub)
-2. [Set up Azure IoT Edge Runtime on the device](#Set-up-Azure-IoT-Edge-Runtime-on-the-device)
-3. [Build Azure IoT SDK](#Build-Azure-IoT-SDK)
-4. [Send data from the device to the cloud](#Send-data-from-the-device-to-the-cloud)
+1. [**Set up Azure IoT Hub**](#Set-up-Azure-IoT-Hub)
+    1. [Account setup](#Account-setup)
+    2. [IoT Hub setup](#IoT-Hub-setup)
+    3. [IoT Edge setup](#IoT-Edge-setup)
+    4. [Terminal setup](#Terminal-setup)
+2. [**Set up Azure IoT Edge Runtime on the device**](#Set-up-Azure-IoT-Edge-Runtime-on-the-device)
+    1. [Install on Ubuntu (optional, for testing)](#Install-on-Ubuntu-(optional,-for-testing))
+    2. [Install on target device](#Install-on-target-device)
+    3. [Verify installation of IoT Edge](#Verify-installation-of-IoT-Edge)
+3. [**Build Azure IoT SDK**](#Build-Azure-IoT-SDK)
+    1. [Build Azure IoT SDK on Ubuntu](#Build-Azure-IoT-SDK-on-Ubuntu)
+    2. [Build Azure IoT SDK in Yocto](#Build-Azure-IoT-SDK-in-Yocto)
+4. [**Send data from the device to the cloud**](#Send-data-from-the-device-to-the-cloud)
+    1. [Sample application](#Sample-application)
+    2. [Custom application](#Custom-application)
+    3. [Receiving messages in the cloud](#Receiving-messages-in-the-cloud)
 
 ## Set up Azure IoT Hub
 ### Account setup
