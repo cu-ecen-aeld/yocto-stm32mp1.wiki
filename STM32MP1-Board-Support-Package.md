@@ -70,7 +70,14 @@ This part is tricky to track down to the basics. ST has their own layers and rec
 
 ![File tree for mx and conf directory](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/devicetree-add-i2c/screenshots/layer_file_structure.png)
 
-3. Verify the device tree settings - [link](https://wiki.st.com/stm32mpu/wiki/How_to_check_that_a_device_tree_resource_is_correctly_set)
+3. Verify the device tree settings - [Instructions to verify Cortex A7 devices](https://wiki.st.com/stm32mpu/wiki/How_to_check_that_a_device_tree_resource_is_correctly_set)
+Here, we need some more resources to verify. First, get the [reference manual](https://www.st.com/resource/en/reference_manual/DM00327659.pdf) for STM32MP157 processors. You can find peripheral addresses from Page 159. Once you find the peripheral address, you can see all the peripherals in `/proc/device-tree/soc`. Below are the screenshots for further verification.
+
+![Checking in sysfs](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/devicetree-add-i2c/screenshots/i2c_verify.png)
+
+![Checking in dmesg](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/devicetree-add-i2c/screenshots/i2c_dmesg_verify.png)
+
+![Checking for the device in /dev](https://github.com/cu-ecen-5013/yocto-stm32mp1/blob/devicetree-add-i2c/screenshots/i2c_dev_verify.png)
 
 Note: Assigning different peripherals to different processor will result in some changes in device tree files. If you are curious about the changes, look at these [pull request](https://github.com/cu-ecen-5013/yocto-stm32mp1/pull/1)
 
